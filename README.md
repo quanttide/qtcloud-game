@@ -5,10 +5,18 @@
 ## 目录
 
 - `src/lite` — Lite 只读展示站（Vite + React）
+- `src/site` — 对外展示站（Vite + React）
+- `src/studio` — 工作台（Flutter，全平台客户端）
 
 ## 发布
 
-推送 `lite/*` tag 触发 `.github/workflows/deploy-lite.yml`：构建 → OSS 桶 `qtcloud-game-lite` → CDN `lite.game.cloud.quanttide.com`。
+按 scope 打 tag 触发对应流水线，构建 → OSS 桶 → CDN：
+
+| tag | 工作流 | 桶 / CDN |
+|-----|--------|----------|
+| `lite/*` | `deploy-lite.yml` | `qtcloud-game-lite` / `lite.game.cloud.quanttide.com` |
+| `site/*` | `deploy-site.yml` | `qtcloud-game-site` / `site.game.cloud.quanttide.com` |
+| `studio/*` | `deploy-studio.yml` | `qtcloud-game-studio` / `studio.game.cloud.quanttide.com` |
 
 ## 许可
 
