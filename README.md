@@ -7,6 +7,8 @@
 - `src/lite` — Lite 只读展示站（Vite + React）
 - `src/site` — 对外展示站（Vite + React）
 - `src/studio` — 工作台（Flutter，全平台客户端）
+- `src/provider` — 服务端骨架（Go，`/health` 健康检查，数据通道按需立项）
+- `src/cli` — 命令行客户端（Rust，对接 provider API）
 
 ## 发布
 

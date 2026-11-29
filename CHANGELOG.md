@@ -12,6 +12,8 @@
 
 ### 新增
 
+- 初始化 `src/provider`：Go 标准库服务骨架（`/health` 健康检查、`LISTEN_ADDR` 配置、Dockerfile、路由测试）
+- 初始化 `src/cli`：Rust 命令行客户端骨架（全局 `--server` / `--json`，`health` 探活子命令，与本地 provider 打通）
 - 初始化 `src/studio`：Flutter 工作台骨架（应用壳与标题页，全平台客户端 + 壳测试），附 `deploy-studio.yml` 发布流水线（`studio/*` tag → OSS + CDN）
 - 初始化 `src/site`：对外展示站骨架（Vite + React + TS，标题页与测试），附 `deploy-site.yml` 发布流水线（`site/*` tag → OSS + CDN）
 - 初始化 `src/lite`：lite 只读展示站骨架（Vite + React + TS），附 `deploy-lite.yml` 发布流水线（`lite/*` tag → OSS + CDN）
