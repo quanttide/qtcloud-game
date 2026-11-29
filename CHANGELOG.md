@@ -18,5 +18,6 @@
 - 初始化 `src/site`：对外展示站骨架（Vite + React + TS，标题页与测试），附 `deploy-site.yml` 发布流水线（`site/*` tag → OSS + CDN）
 - 初始化 `src/lite`：lite 只读展示站骨架（Vite + React + TS），附 `deploy-lite.yml` 发布流水线（`lite/*` tag → OSS + CDN）
 
+- 功能规划分拆：lite 只留结果侧（项目档案、看板显示、落地第 1 步），过程侧（事实源、验收段、发布段、横切、落地 2/3 步）迁至 `src/studio/doc/index.md`
 - `src/lite/docs/index.md`：功能规划——依据案例集两阶段（验收资产清点、发布 TapTap 八步）定项目档案、验收段、发布段与落地顺序
 - 仓库初始化：README、CHANGELOG 与许可
