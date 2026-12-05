@@ -1,11 +1,11 @@
 {
-    "name": "qtcloud_game_studio",
-    "short_name": "qtcloud_game_studio",
+    "name": "量潮游戏云 · 工作台",
+    "short_name": "游戏云工作台",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",
     "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "description": "量潮游戏云工作台：上线前资产清点与发行流程",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

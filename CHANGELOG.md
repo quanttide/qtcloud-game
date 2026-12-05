@@ -12,6 +12,7 @@
 
 ### 新增
 
+- `src/studio` alpha：上线前资产清点单（17 项 5 组，按项目存本机，每项三问缺一不许勾，红灯项证据须落到文件或链接，17/17 解锁导出 Markdown）
 - `src/studio/doc/index.md`：照 TapTap 开发者后台划功能面并定下第一个 alpha——验收段清点单（按项目存、每项三问证据、20/20 满才放行、可导出交接）
 - 初始化 `src/provider`：Go 标准库服务骨架（`/health` 健康检查、`LISTEN_ADDR` 配置、Dockerfile、路由测试）
 - 初始化 `src/cli`：Rust 命令行客户端骨架（全局 `--server` / `--json`，`health` 探活子命令，与本地 provider 打通）
