@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import Flow from './Flow'
-import StatusBoard from './StatusBoard'
-import Release from './Release'
+import Games from './Games'
+import Split from './Split'
 
-// 56rem 以下三张图换成紧凑版：再宽就放得下原图，再窄原图缩到看不清
+// 56rem 以下流程图换紧凑版：再宽就放得下原图，再窄原图缩到看不清
 const NARROW = '(max-width: 56rem)'
 
 function useNarrow() {
@@ -27,18 +27,18 @@ function App() {
       <h1>量潮游戏云</h1>
 
       <section>
-        <h2>研发到上线</h2>
+        <h2>一个游戏的八步</h2>
         <Flow compact={narrow} />
       </section>
 
       <section>
-        <h2>平台状态</h2>
-        <StatusBoard compact={narrow} />
+        <h2>正在管的游戏</h2>
+        <Games compact={narrow} />
       </section>
 
       <section>
-        <h2>发布链路</h2>
-        <Release compact={narrow} />
+        <h2>平台分工</h2>
+        <Split />
       </section>
     </main>
   )

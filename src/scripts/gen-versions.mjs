@@ -36,3 +36,14 @@ const payload = { generatedAt: new Date().toISOString(), parts, stageNote: STAGE
 fs.mkdirSync(path.dirname(OUT), { recursive: true })
 fs.writeFileSync(OUT, JSON.stringify(payload, null, 2) + '\n', 'utf8')
 console.log(`versions.json → ${path.relative(SRC, OUT)}：${parts.length} 个组件`)
+
+// 游戏看板：平台管理的单元是游戏，数据只有一份（src/data/games.json），官网与 Lite 各吃一份拷贝
+const GAMES_SRC = path.join(SRC, 'data/games.json')
+const GAME_OUTS = ['site/src/data/games.json', 'lite/src/data/games.json']
+const games = fs.readFileSync(GAMES_SRC, 'utf8')
+for (const out of GAME_OUTS) {
+  const target = path.join(SRC, out)
+  fs.mkdirSync(path.dirname(target), { recursive: true })
+  fs.writeFileSync(target, games, 'utf8')
+}
+console.log(`games.json → ${GAME_OUTS.length} 处：${JSON.parse(games).games.length} 个游戏`)

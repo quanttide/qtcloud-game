@@ -6,34 +6,29 @@ import App from './App'
 describe('量潮游戏云 lite', () => {
   afterEach(cleanup)
 
-  it('三块结果：项目、清点、八步', () => {
+  it('只画游戏：两个名字、各自版本与状态', () => {
     render(<App />)
     expect(screen.getByRole('heading', { level: 1, name: /量潮游戏云/ })).toBeInTheDocument()
-    const h2s = screen.getAllByRole('heading', { level: 2 }).map((el) => el.textContent)
-    expect(h2s).toEqual(['项目', '清点 17 / 17', '八步'])
-  })
-
-  it('两个项目，各自带平台与版本', () => {
-    render(<App />)
     expect(screen.getByText('摆摊串串火锅')).toBeInTheDocument()
     expect(screen.getByText('量潮 2048')).toBeInTheDocument()
-    expect(screen.getByText(/TapTap · V-20261205 · App 1104157/)).toBeInTheDocument()
-    expect(screen.getByText(/自有官网/)).toBeInTheDocument()
+    expect(screen.getByText('TapTap · V-20261205')).toBeInTheDocument()
+    expect(screen.getAllByText('已上线')).toHaveLength(2)
   })
 
-  it('清点五组全过，红灯为零', () => {
+  it('上平台的画出八步轨道与清点条，未上平台的整条虚着', () => {
     const { container } = render(<App />)
-    expect(container.querySelectorAll('.groups li')).toHaveLength(5)
-    expect(container.querySelectorAll('.bar i')).toHaveLength(5)
-    expect(screen.getByText(/红灯 0 项 · 提审前 17 \/ 17 放行/)).toBeInTheDocument()
+    expect(container.querySelectorAll('.seg.done')).toHaveLength(7)
+    expect(container.querySelectorAll('.seg.doing')).toHaveLength(1)
+    expect(container.querySelectorAll('.seg.off')).toHaveLength(1)
+    expect(screen.getByText('17/17')).toBeInTheDocument()
+    expect(screen.getByText('资质')).toBeInTheDocument()
   })
 
-  it('八步里只有资质还是进行中', () => {
-    const { container } = render(<App />)
-    expect(container.querySelectorAll('.steps li')).toHaveLength(8)
-    expect(container.querySelectorAll('.steps .done')).toHaveLength(7)
-    expect(container.querySelectorAll('.steps .doing')).toHaveLength(1)
-    expect(screen.getByText('防沉迷接入声明待提交')).toBeInTheDocument()
+  it('读屏能听到整句，屏幕上只剩图', () => {
+    render(<App />)
+    const board = screen.getByRole('img')
+    expect(board).toHaveAccessibleName(/摆摊串串火锅.+资质.+清点 17 \/ 17/)
+    expect(board).toHaveAccessibleName(/量潮 2048：自有官网，不走平台八步/)
   })
 
   it('没有任何按钮：这是只读看板', () => {

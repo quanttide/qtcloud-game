@@ -1,0 +1,85 @@
+.games {
+  margin: 1.4rem 0 0;
+}
+
+.games svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* 窄版：320 单位的图放大不超过 420px，字号始终在可读区间 */
+.games svg.compact {
+  display: block;
+  max-width: 420px;
+}
+
+.stepHead {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  fill: #b3aca0;
+}
+
+.name {
+  font-size: 17px;
+  font-weight: 800;
+  fill: #2f3a35;
+}
+
+.meta {
+  font-size: 12px;
+  font-weight: 600;
+  fill: #a49b88;
+  font-variant-numeric: tabular-nums;
+}
+
+.seg {
+  fill: #f0ece1;
+}
+
+.seg.done {
+  fill: #cbbf9f;
+}
+
+.seg.doing {
+  fill: #d9a55f;
+}
+
+.seg.todo {
+  fill: #f0ece1;
+}
+
+/* 不走平台八步的游戏：整条轨道虚着 */
+.seg.off {
+  fill: none;
+  stroke: #e2ddd0;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 7;
+}
+
+.ringNum {
+  font-size: 11px;
+  font-weight: 800;
+  fill: #6f5f3a;
+  font-variant-numeric: tabular-nums;
+}
+
+.offMark {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #cfc8b8;
+}
+
+.rule {
+  stroke: #f1ede4;
+  stroke-width: 1;
+}
+
+.barBg {
+  fill: #f0ece1;
+}
+
+.barOn {
+  fill: #cbbf9f;
+}

@@ -1,179 +1,115 @@
 .page {
   max-width: 30rem;
   margin: 0 auto;
-  padding: 2.2rem 1.1rem 3rem;
+  padding: 2.4rem 1.1rem 3rem;
   color: #20272a;
 }
 
 .head {
-  margin-bottom: 1.8rem;
+  margin-bottom: 1.4rem;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
 }
 
 h1 {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: 1.45rem;
   font-weight: 800;
   letter-spacing: -0.01em;
 }
 
 .tag {
-  margin-top: 0.35rem;
-  font-size: 0.78rem;
-  letter-spacing: 0.14em;
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
   color: #9a8552;
 }
 
-section + section {
-  margin-top: 2rem;
+.board svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
-h2 {
-  margin: 0 0 0.8rem;
-  font-size: 0.82rem;
+.name {
+  font-size: 16px;
   font-weight: 800;
-  letter-spacing: 0.14em;
-  color: #9a8552;
-}
-
-ul, ol {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0.6rem;
-}
-
-.project {
-  padding: 0.85rem 0.95rem;
-  border: 1px solid #e6e1d4;
-  border-radius: 0.85rem;
-  background: #fcfbf7;
-}
-
-.project + .project {
-  margin-top: 0.7rem;
-}
-
-.project b {
-  font-size: 1rem;
-  font-weight: 800;
+  fill: #2f3a35;
 }
 
 .meta {
-  margin-top: 0.4rem;
-  font-size: 0.8rem;
-  color: #6d7570;
+  font-size: 11.5px;
+  font-weight: 600;
+  fill: #a49b88;
   font-variant-numeric: tabular-nums;
-}
-
-.note {
-  margin-top: 0.35rem;
-  font-size: 0.78rem;
-  line-height: 1.55;
-  color: #8b8574;
 }
 
 .chip {
-  flex: none;
-  padding: 0.15rem 0.5rem;
-  border-radius: 999px;
-  border: 1px solid #e0dacb;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: #8b8574;
-  background: #f4f1e8;
+  fill: #f4f1e8;
+  stroke: #e0dacb;
 }
 
 .chip.on {
-  border-color: #b39a63;
-  background: #f3ecdb;
-  color: #6f5f3a;
+  fill: #f3ecdb;
+  stroke: #b39a63;
 }
 
-.groups li + li {
-  margin-top: 0.85rem;
+.chipText {
+  font-size: 10px;
+  font-weight: 700;
+  fill: #8b8574;
 }
 
-.groups span {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: #4a544f;
+.chipText.on {
+  fill: #6f5f3a;
+}
+
+.seg {
+  fill: #f0ece1;
+}
+
+.seg.done {
+  fill: #cbbf9f;
+}
+
+.seg.doing {
+  fill: #d9a55f;
+}
+
+.seg.off {
+  fill: none;
+  stroke: #e2ddd0;
+  stroke-width: 1.5;
+  stroke-dasharray: 5 7;
+}
+
+.caret {
+  fill: #d9a55f;
+}
+
+.doing {
+  font-size: 10px;
+  font-weight: 800;
+  fill: #b57b2a;
+}
+
+.barBg {
+  fill: #f0ece1;
+}
+
+.barOn {
+  fill: #cbbf9f;
 }
 
 .num {
-  font-variant-numeric: tabular-nums;
-  color: #8b8574 !important;
-  font-weight: 700 !important;
-}
-
-.bar {
-  margin-top: 0.4rem;
-  height: 0.42rem;
-  border-radius: 999px;
-  background: #f0ece1;
-  overflow: hidden;
-}
-
-.bar i {
-  display: block;
-  height: 100%;
-  border-radius: 999px;
-  background: #cbbf9f;
-}
-
-.steps li {
-  display: grid;
-  grid-template-columns: 1.6rem 1fr auto;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.55rem 0;
-  border-bottom: 1px solid #f1ede4;
-}
-
-.steps li:last-child {
-  border-bottom: none;
-}
-
-.idx {
-  font-size: 0.75rem;
+  font-size: 10.5px;
   font-weight: 800;
-  color: #c2b79c;
+  fill: #8b8574;
   font-variant-numeric: tabular-nums;
-}
-
-.steps .name {
-  font-size: 0.92rem;
-  font-weight: 700;
-}
-
-.steps .state {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: #8b8574;
-}
-
-.steps .done .state {
-  color: #6f5f3a;
-}
-
-.steps .doing .state {
-  color: #b57b2a;
-}
-
-.steps .sub {
-  grid-column: 2 / 4;
-  font-size: 0.76rem;
-  color: #a08a63;
 }
 
 .foot {
-  margin-top: 2.4rem;
-  font-size: 0.74rem;
-  line-height: 1.6;
+  margin-top: 1.6rem;
+  font-size: 0.72rem;
   color: #a9a294;
 }

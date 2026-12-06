@@ -1,97 +1,128 @@
 import './App.css'
-import board from './data/board.json'
+import data from './data/games.json'
 
-// 只读看板：项目到哪了、清点勾了多少、八步走到第几步、版本是什么状态。
-// 数据是快照，正本在档案仓；这里不放任何会改变状态的操作。
-type Project = {
+// 只读看板：平台管的是游戏，所以只画游戏——一条八步轨道、一个清点进度条。
+// 图上说不清的都交给 aria-label，屏幕上只留名称、版本与数字。
+type Game = {
   name: string
   repo: string
-  platform: string
-  appId: string
-  devId: string
+  channel: string
+  ids: string
   version: string
   state: string
+  checklist: { done: number; total: number; red: number } | null
+  steps: string[] | null
   note: string
 }
-type Group = { name: string; total: number; done: number }
-type Step = { name: string; state: string; note?: string }
 
-const { snapshot, projects, checklist, steps } = board as {
+const { snapshot, games, steps: STEP_NAMES } = data as {
   snapshot: string
-  projects: Project[]
-  checklist: { project: string; groups: Group[]; red: number }
-  steps: Step[]
+  games: Game[]
+  steps: string[]
 }
 
-const total = checklist.groups.reduce((sum, g) => sum + g.total, 0)
-const done = checklist.groups.reduce((sum, g) => sum + g.done, 0)
+const W = 320
+const BLOCK = 118
+const TOP = 34
+const CELL_W = 34
+const CELL_GAP = 2
+
+const ARIA = games
+  .map((g) => {
+    if (!g.steps) return `${g.name}：${g.channel}，不走平台八步`
+    const doing = g.steps.indexOf('doing')
+    const doneCount = g.steps.filter((s) => s === 'done').length
+    const tail = doing >= 0 ? `，现在卡在「${STEP_NAMES[doing]}」` : ''
+    const check = g.checklist ? `，清点 ${g.checklist.done} / ${g.checklist.total}` : ''
+    return `${g.name}：${g.channel}，版本 ${g.version}，八步已过 ${doneCount} 步${tail}${check}`
+  })
+  .join('；')
 
 export default function App() {
+  const height = TOP + games.length * BLOCK + 8
+
   return (
     <main className="page">
       <header className="head">
         <h1>量潮游戏云</h1>
-        <p className="tag">Lite · 只看结果</p>
+        <p className="tag">Lite</p>
       </header>
 
-      <section>
-        <h2>项目</h2>
-        <ul className="projects">
-          {projects.map((p) => (
-            <li key={p.repo} className="project">
-              <div className="row">
-                <b>{p.name}</b>
-                <span className={p.state === '已上线' ? 'chip on' : 'chip'}>{p.state}</span>
-              </div>
-              <p className="meta">
-                {p.platform}
-                {p.version !== '—' && <> · {p.version}</>}
-                {p.appId !== '—' && <> · App {p.appId}</>}
-                {p.devId !== '—' && <> · Dev {p.devId}</>}
-              </p>
-              <p className="note">{p.note}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <div className="board" role="img" aria-label={ARIA}>
+        <svg viewBox={`0 0 ${W} ${height}`}>
+          {games.map((g, gi) => {
+            const y = TOP + gi * BLOCK
+            const doing = g.steps ? g.steps.indexOf('doing') : -1
+            return (
+              <g key={g.repo}>
+                <text className="name" x="0" y={y + 14}>{g.name}</text>
+                <rect
+                  className={g.state === '已上线' ? 'chip on' : 'chip'}
+                  x={W - 58}
+                  y={y - 1}
+                  width="58"
+                  height="20"
+                  rx="10"
+                />
+                <text className={g.state === '已上线' ? 'chipText on' : 'chipText'} x={W - 29} y={y + 13} textAnchor="middle">
+                  {g.state}
+                </text>
 
-      <section>
-        <h2>清点 {done} / {total}</h2>
-        <ul className="groups">
-          {checklist.groups.map((g) => (
-            <li key={g.name}>
-              <div className="row">
-                <span>{g.name}</span>
-                <span className="num">{g.done} / {g.total}</span>
-              </div>
-              <div className="bar" role="img" aria-label={`${g.name} 已完成 ${g.done} 项，共 ${g.total} 项`}>
-                <i style={{ width: `${(g.done / g.total) * 100}%` }} />
-              </div>
-            </li>
-          ))}
-        </ul>
-        <p className="note">
-          红灯 {checklist.red} 项 · 提审前 {done} / {total} 放行
-        </p>
-      </section>
+                <text className="meta" x="0" y={y + 32}>
+                  {g.channel}{g.version !== '—' ? ` · ${g.version}` : ''}
+                </text>
 
-      <section>
-        <h2>八步</h2>
-        <ol className="steps">
-          {steps.map((s, i) => (
-            <li key={s.name} className={s.state === '已完成' ? 'done' : 'doing'}>
-              <span className="idx">{i + 1}</span>
-              <span className="name">{s.name}</span>
-              <span className="state">{s.state}</span>
-              {s.note && <span className="sub">{s.note}</span>}
-            </li>
-          ))}
-        </ol>
-      </section>
+                {g.steps ? (
+                  g.steps.map((state, i) => (
+                    <rect
+                      key={i}
+                      className={`seg ${state}`}
+                      x={i * (CELL_W + CELL_GAP)}
+                      y={y + 42}
+                      width={CELL_W}
+                      height="14"
+                      rx="7"
+                    />
+                  ))
+                ) : (
+                  <rect className="seg off" x="0" y={y + 42} width={W} height="14" rx="7" />
+                )}
 
-      <footer className="foot">
-        快照 {snapshot} · 正本在档案仓，这里只是读到的结果
-      </footer>
+                {doing >= 0 && (
+                  <>
+                    <path
+                      className="caret"
+                      d={`M${doing * (CELL_W + CELL_GAP) + CELL_W / 2 - 5} ${y + 62} L${doing * (CELL_W + CELL_GAP) + CELL_W / 2 + 5} ${y + 62} L${doing * (CELL_W + CELL_GAP) + CELL_W / 2} ${y + 68} Z`}
+                    />
+                    <text className="doing" x={doing * (CELL_W + CELL_GAP) + CELL_W / 2} y={y + 80} textAnchor="middle">
+                      {STEP_NAMES[doing]}
+                    </text>
+                  </>
+                )}
+
+                {g.checklist && (
+                  <>
+                    <rect className="barBg" x="0" y={y + (doing >= 0 ? 90 : 66)} width={W - 48} height="6" rx="3" />
+                    <rect
+                      className="barOn"
+                      x="0"
+                      y={y + (doing >= 0 ? 90 : 66)}
+                      width={((g.checklist.done / g.checklist.total) * (W - 48))}
+                      height="6"
+                      rx="3"
+                    />
+                    <text className="num" x={W} y={y + (doing >= 0 ? 96 : 72)} textAnchor="end">
+                      {g.checklist.done}/{g.checklist.total}
+                    </text>
+                  </>
+                )}
+              </g>
+            )
+          })}
+        </svg>
+      </div>
+
+      <footer className="foot">快照 {snapshot}</footer>
     </main>
   )
 }

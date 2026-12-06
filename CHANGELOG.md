@@ -10,6 +10,7 @@
 
 ## [Unreleased]
 
+- `src/site`、`src/lite` 改以游戏为主角、文字让位给图：官网三节改为「一个游戏的八步 / 正在管的游戏 / 平台分工」，Lite 改一行一个游戏的八步轨道与清点条；游戏数据收敛到 `src/data/games.json` 一份，发布 site 与 lite 的 `0.1.0-alpha.2`
 - 官网域名纠正为 `game.cloud.quanttide.com`（不带 `site.` 前缀，与 product 的 `product.cloud.quanttide.com` 同惯例）；同步改 `deploy-site.yml` 的 `CDN_DOMAIN`、根 README 发布表与 `src/site/README.md`
 - `src/site`：首屏落成三节图（研发到上线八步 / 平台状态 / 发布链路），加 `scripts/gen-versions.mjs` 从各组件仓内文件读版本；`src/lite`：只读看板落成（项目两卡、清点 17 项 5 组、八步状态、快照页脚）。两站均按 qtcloud-product 的 `src/site`、`src/lite` 惯例重做，test / lint / build 三关通过
 

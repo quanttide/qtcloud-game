@@ -1,0 +1,31 @@
+{
+  "snapshot": "2026-12-05",
+  "source": "量潮游戏研发档案仓 data/profile/{project}/taptap.md",
+  "steps": ["认证", "创建游戏", "包体", "商店资料", "分发状态", "资质", "预检提审", "发布后"],
+  "games": [
+    {
+      "name": "摆摊串串火锅",
+      "repo": "qtgame-tycoon",
+      "channel": "TapTap",
+      "ids": "App 1104157 · Dev 555709",
+      "version": "V-20261205",
+      "state": "已上线",
+      "checklist": { "done": 17, "total": 17, "red": 0 },
+      "steps": [
+        "done", "done", "done", "done", "done", "doing", "done", "done"
+      ],
+      "note": "资质这一步还差防沉迷接入声明；激励视频广告位 1065042 已生效"
+    },
+    {
+      "name": "量潮 2048",
+      "repo": "qtgame-merge",
+      "channel": "自有官网",
+      "ids": "merge.game.quanttide.com",
+      "version": "—",
+      "state": "已上线",
+      "checklist": null,
+      "steps": null,
+      "note": "不走应用平台的八步，官网即渠道；平台侧尚未建档"
+    }
+  ]
+}
