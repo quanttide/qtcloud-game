@@ -1,6 +1,6 @@
 # qtcloud-game-lite
 
-量潮游戏云的 **lite 只读展示站**（按 qtclass `src/lite` 惯例）：打开即看，无层级导航。当前为初始化骨架，内容待上架。
+量潮游戏云的 **lite 只读看板**（按 qtcloud-product 的 `src/lite` 惯例）：打开即看、无导航、无按钮，只呈现结果——项目到哪了、清点勾了多少、八步走到第几步。
 
 ## 开发
 
@@ -15,9 +15,9 @@ npm run build   # tsc -b && vite build
 
 ```
 src/
-├── App.tsx        # 站点首屏（占位）
-├── App.test.tsx   # 标题与占位说明断言
-└── index.css      # 全局样式
+├── App.tsx             # 看板：项目 / 清点 / 八步 / 页脚快照
+├── data/board.json     # 内嵌快照，注明正本在档案仓
+└── App.test.tsx        # 三块结构与「没有任何按钮」断言
 ```
 
 ## 发布

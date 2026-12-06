@@ -8,7 +8,11 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "test": "vitest run",
-    "preview": "vite preview --host 0.0.0.0"
+    "preview": "vite preview --host 0.0.0.0",
+    "gen:data": "node ../scripts/gen-versions.mjs",
+    "predev": "npm run gen:data",
+    "prebuild": "npm run gen:data",
+    "pretest": "npm run gen:data"
   },
   "dependencies": {
     "react": "^19.2.6",

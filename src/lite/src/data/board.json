@@ -1,0 +1,47 @@
+{
+  "snapshot": "2026-12-05",
+  "source": "量潮游戏研发档案仓 data/profile/qtgame-tycoon/taptap.md",
+  "projects": [
+    {
+      "name": "摆摊串串火锅",
+      "repo": "qtgame-tycoon",
+      "platform": "TapTap",
+      "appId": "1104157",
+      "devId": "555709",
+      "version": "V-20261205",
+      "state": "已上线",
+      "note": "激励视频广告位 1065042 已生效"
+    },
+    {
+      "name": "量潮 2048",
+      "repo": "qtgame-merge",
+      "platform": "自有官网",
+      "appId": "—",
+      "devId": "—",
+      "version": "—",
+      "state": "已上线",
+      "note": "merge.game.quanttide.com，未上应用平台"
+    }
+  ],
+  "checklist": {
+    "project": "qtgame-tycoon",
+    "groups": [
+      { "name": "包体与版本", "total": 3, "done": 3 },
+      { "name": "商店资料", "total": 4, "done": 4 },
+      { "name": "素材与录屏", "total": 3, "done": 3 },
+      { "name": "资质与合规", "total": 4, "done": 4 },
+      { "name": "提审与发布", "total": 3, "done": 3 }
+    ],
+    "red": 0
+  },
+  "steps": [
+    { "name": "认证", "state": "已完成" },
+    { "name": "创建游戏", "state": "已完成" },
+    { "name": "包体", "state": "已完成" },
+    { "name": "商店资料", "state": "已完成" },
+    { "name": "分发状态", "state": "已完成" },
+    { "name": "资质", "state": "进行中", "note": "防沉迷接入声明待提交" },
+    { "name": "预检提审", "state": "已完成" },
+    { "name": "发布后", "state": "已完成" }
+  ]
+}

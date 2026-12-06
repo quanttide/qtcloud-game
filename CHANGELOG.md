@@ -10,6 +10,8 @@
 
 ## [Unreleased]
 
+- `src/site`：首屏落成三节图（研发到上线八步 / 平台状态 / 发布链路），加 `scripts/gen-versions.mjs` 从各组件仓内文件读版本；`src/lite`：只读看板落成（项目两卡、清点 17 项 5 组、八步状态、快照页脚）。两站均按 qtcloud-product 的 `src/site`、`src/lite` 惯例重做，test / lint / build 三关通过
+
 ### 新增
 
 - `src/studio` alpha：上线前资产清点单（17 项 5 组，按项目存本机，每项三问缺一不许勾，红灯项证据须落到文件或链接，17/17 解锁导出 Markdown）

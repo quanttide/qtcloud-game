@@ -1,0 +1,101 @@
+.engine {
+  margin: 1.8rem 0 0;
+}
+
+.engine svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* 窄屏紧凑版：320 单位的图放大不超过 420px，字号始终在可读区间 */
+.engine svg.compact {
+  display: block;
+  max-width: 420px;
+  margin-inline: auto;
+}
+
+.st .card {
+  fill: #fbfaf6;
+  stroke: #ded8c9;
+  transition: fill 0.7s ease, stroke 0.7s ease;
+}
+
+.st .ghostCard {
+  fill: transparent;
+  stroke: #d8d2c3;
+  stroke-dasharray: 5 6;
+}
+
+.st .name {
+  font-size: 16px;
+  font-weight: 800;
+  fill: #3a4340;
+}
+
+.st .idx {
+  font-size: 13px;
+  font-weight: 800;
+  fill: #b3aca0;
+  transition: fill 0.7s ease;
+}
+
+.st .dot {
+  fill: #e8e3d6;
+  stroke: #ded8c9;
+  transition: fill 0.7s ease, stroke 0.7s ease;
+}
+
+.wire {
+  fill: none;
+  stroke: #e2ddd0;
+  stroke-width: 2;
+  stroke-dasharray: 6 8;
+}
+
+.ghost {
+  fill: none;
+  stroke: #ddd7c9;
+  stroke-width: 1.8;
+  stroke-dasharray: 4 7;
+}
+
+/* 幕到哪一站，哪一站亮 */
+.engine[data-phase='1'] .s0 .card,
+.engine[data-phase='2'] .s0 .card,
+.engine[data-phase='3'] .s0 .card,
+.engine[data-phase='4'] .s0 .card,
+.engine[data-phase='5'] .s0 .card { fill: #fdfaf3; stroke: #cbbf9f; }
+
+.engine[data-phase='1'] .s0 .dot,
+.engine[data-phase='2'] .s0 .dot,
+.engine[data-phase='3'] .s0 .dot,
+.engine[data-phase='4'] .s0 .dot,
+.engine[data-phase='5'] .s0 .dot { fill: #cbbf9f; stroke: #b39a63; }
+
+.engine[data-phase='2'] .s1 .card,
+.engine[data-phase='3'] .s1 .card,
+.engine[data-phase='4'] .s1 .card,
+.engine[data-phase='5'] .s1 .card { fill: #fdfaf3; stroke: #cbbf9f; }
+
+.engine[data-phase='2'] .s1 .dot,
+.engine[data-phase='3'] .s1 .dot,
+.engine[data-phase='4'] .s1 .dot,
+.engine[data-phase='5'] .s1 .dot { fill: #cbbf9f; stroke: #b39a63; }
+
+.engine[data-phase='3'] .s2 .card,
+.engine[data-phase='4'] .s2 .card,
+.engine[data-phase='5'] .s2 .card { fill: #fdfaf3; stroke: #cbbf9f; }
+
+.engine[data-phase='3'] .s2 .dot,
+.engine[data-phase='4'] .s2 .dot,
+.engine[data-phase='5'] .s2 .dot { fill: #cbbf9f; stroke: #b39a63; }
+
+.engine[data-phase='4'] .s3 .card,
+.engine[data-phase='5'] .s3 .card { fill: #fdfaf3; stroke: #cbbf9f; }
+
+.engine[data-phase='4'] .s3 .dot,
+.engine[data-phase='5'] .s3 .dot { fill: #cbbf9f; stroke: #b39a63; }
+
+.engine[data-phase='5'] .s4 .card { fill: #fdfaf3; stroke: #cbbf9f; }
+.engine[data-phase='5'] .s4 .dot { fill: #cbbf9f; stroke: #b39a63; }
