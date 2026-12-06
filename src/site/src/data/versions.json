@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-12-06T04:14:23.538Z",
+  "generatedAt": "2026-12-06T04:22:11.175Z",
   "parts": [
     {
       "name": "官网",
       "scope": "site",
-      "ver": "0.1.0",
+      "ver": "0.1.0-alpha.1",
       "stage": 2
     },
     {
       "name": "Lite",
       "scope": "lite",
-      "ver": "0.1.0-beta.1",
+      "ver": "0.1.0-alpha.1",
       "stage": 2
     },
     {
