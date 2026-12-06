@@ -1,5 +1,4 @@
 # CHANGELOG
-
 所有显著变更都将记录在此文件中。
 
 格式基于 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.0.0/)。
@@ -7,6 +6,8 @@
 ---
 
 ## [Unreleased]
+
+## [0.1.0-alpha.1] - 2026-12-06
 
 ### 新增
 
