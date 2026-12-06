@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import './App.css'
 import Flow from './Flow'
-import Games from './Games'
-import Split from './Split'
+import Value from './Value'
+import Shipped from './Shipped'
 
 // 56rem 以下流程图换紧凑版：再宽就放得下原图，再窄原图缩到看不清
 const NARROW = '(max-width: 56rem)'
@@ -25,6 +25,7 @@ function App() {
   return (
     <main className="page">
       <h1>量潮游戏云</h1>
+      <p className="lede">一个游戏从认证到上线，每一步都留下证据。</p>
 
       <section>
         <h2>一个游戏的八步</h2>
@@ -32,13 +33,13 @@ function App() {
       </section>
 
       <section>
-        <h2>正在管的游戏</h2>
-        <Games compact={narrow} />
+        <h2>平台替你做的三件事</h2>
+        <Value />
       </section>
 
       <section>
-        <h2>平台分工</h2>
-        <Split />
+        <h2>已经上线</h2>
+        <Shipped />
       </section>
     </main>
   )

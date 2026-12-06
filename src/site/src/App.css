@@ -39,3 +39,16 @@ h2 {
     margin-top: 2.6rem;
   }
 }
+
+.lede {
+  margin: -1.6rem 0 2.4rem;
+  font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+  line-height: 1.7;
+  color: #6d7570;
+}
+
+@media (max-width: 40rem) {
+  .lede {
+    margin: -1.2rem 0 2rem;
+  }
+}

@@ -1,6 +1,6 @@
 # qtcloud-game-site
 
-量潮游戏云的**对外展示站**（React + TypeScript + Vite），脚手架对齐 qtcloud-product 的 `src/site`：首屏一句话加三节图——一个游戏的八步、正在管的游戏、平台分工。主角是游戏，不是组件：组件只说明谁在哪一段干活。
+量潮游戏云的**对外展示站**（React + TypeScript + Vite），脚手架对齐 qtcloud-product 的 `src/site`：宣传站：一句话定位加三节——一个游戏的八步、平台替你做的三件事、已经上线的作品。这里不摆版本号、进度与内部组件分工，那些是内部信息。
 
 ## 开发
 
@@ -17,12 +17,11 @@ npm run build   # tsc -b && vite build
 src/
 ├── App.tsx               # 首屏：三节，窄屏换紧凑版
 ├── Flow.tsx              # 一个游戏的八步
-├── Games.tsx             # 正在管的游戏：八步轨道 + 清点圈
-├── Split.tsx             # 平台分工：五块 × 设计/实现/验收/上线
-├── data/versions.json    # 生成物，勿手改
+├── Value.tsx             # 平台替你做的三件事（档案 / 清点 / 状态）
+├── Shipped.tsx           # 已经上线的作品
 ├── data/games.json       # 生成物，正本是 ../data/games.json
-└── App.test.tsx          # 三节结构、八步、两个游戏、五块分工
-../scripts/gen-versions.mjs  # 从各组件仓内文件读版本 + 把 games.json 拷成两份
+└── App.test.tsx          # 三节结构、八步、三件事、作品不带内部状态
+../scripts/copy-games.mjs    # 把 games.json 拷成 site / lite 两份
 ```
 
 ## 发布

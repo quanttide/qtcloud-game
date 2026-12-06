@@ -21,12 +21,6 @@ const { snapshot, games, steps: STEP_NAMES } = data as {
   steps: string[]
 }
 
-const W = 320
-const BLOCK = 118
-const TOP = 34
-const CELL_W = 34
-const CELL_GAP = 2
-
 const ARIA = games
   .map((g) => {
     if (!g.steps) return `${g.name}：${g.channel}，不走平台八步`
@@ -37,6 +31,12 @@ const ARIA = games
     return `${g.name}：${g.channel}，版本 ${g.version}，八步已过 ${doneCount} 步${tail}${check}`
   })
   .join('；')
+
+const W = 320
+const BLOCK = 118
+const TOP = 34
+const CELL_W = 34
+const CELL_GAP = 2
 
 export default function App() {
   const height = TOP + games.length * BLOCK + 8

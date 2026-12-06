@@ -1,0 +1,51 @@
+.shipped {
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.7rem;
+}
+
+@media (min-width: 48rem) {
+  .shipped {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.shipped li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  padding: 1rem 1.2rem;
+  border: 1px solid #e6e1d4;
+  border-radius: 0.9rem;
+  background: #fcfbf7;
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: #ddd6c5;
+  flex: none;
+  transform: translateY(-2px);
+}
+
+.dot.on {
+  background: #b39a63;
+  box-shadow: 0 0 0 4px #f3ecdb;
+}
+
+.shipped b {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #2f3a35;
+}
+
+.chan {
+  margin-left: auto;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #a49b88;
+}

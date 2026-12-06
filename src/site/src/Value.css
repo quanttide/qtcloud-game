@@ -1,0 +1,76 @@
+.deeds {
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .deeds {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.deed {
+  padding: 1.3rem 1.3rem 1.4rem;
+  border: 1px solid #e6e1d4;
+  border-radius: 0.9rem;
+  background: #fcfbf7;
+  display: grid;
+  gap: 0.35rem;
+  align-content: start;
+}
+
+.glyph {
+  width: 2.6rem;
+  height: 2.6rem;
+  margin-bottom: 0.3rem;
+}
+
+.glyph rect,
+.glyph circle {
+  fill: none;
+  stroke: #cbbf9f;
+  stroke-width: 2;
+}
+
+.glyph path {
+  fill: none;
+  stroke: #8b8574;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.gate .glyph rect {
+  stroke: #b39a63;
+}
+
+.status .glyph path {
+  stroke: #b39a63;
+}
+
+.status .glyph circle {
+  fill: #d9a55f;
+  stroke: #d9a55f;
+}
+
+.deed b {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #2f3a35;
+}
+
+.tool {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #b39a63;
+}
+
+.deed p {
+  margin-top: 0.2rem;
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: #6d7570;
+}
