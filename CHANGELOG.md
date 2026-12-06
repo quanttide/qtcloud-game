@@ -10,6 +10,7 @@
 
 ## [Unreleased]
 
+- 官网域名纠正为 `game.cloud.quanttide.com`（不带 `site.` 前缀，与 product 的 `product.cloud.quanttide.com` 同惯例）；同步改 `deploy-site.yml` 的 `CDN_DOMAIN`、根 README 发布表与 `src/site/README.md`
 - `src/site`：首屏落成三节图（研发到上线八步 / 平台状态 / 发布链路），加 `scripts/gen-versions.mjs` 从各组件仓内文件读版本；`src/lite`：只读看板落成（项目两卡、清点 17 项 5 组、八步状态、快照页脚）。两站均按 qtcloud-product 的 `src/site`、`src/lite` 惯例重做，test / lint / build 三关通过
 
 ### 新增

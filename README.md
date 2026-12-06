@@ -17,7 +17,7 @@
 | tag | 工作流 | 桶 / CDN |
 |-----|--------|----------|
 | `lite/*` | `deploy-lite.yml` | `qtcloud-game-lite` / `lite.game.cloud.quanttide.com` |
-| `site/*` | `deploy-site.yml` | `qtcloud-game-site` / `site.game.cloud.quanttide.com` |
+| `site/*` | `deploy-site.yml` | `qtcloud-game-site` / `game.cloud.quanttide.com` |
 | `studio/*` | `deploy-studio.yml` | `qtcloud-game-studio` / `studio.game.cloud.quanttide.com` |
 
 ## 许可

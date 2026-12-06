@@ -26,7 +26,7 @@ src/
 
 ## 发布
 
-推送 `site/*` tag 触发根目录 `.github/workflows/deploy-site.yml`：构建后上传 OSS 桶 `qtcloud-game-site` 并刷新 CDN `site.game.cloud.quanttide.com`。
+推送 `site/*` tag 触发根目录 `.github/workflows/deploy-site.yml`：构建后上传 OSS 桶 `qtcloud-game-site` 并刷新 CDN `game.cloud.quanttide.com`。
 
 ## 许可
 
