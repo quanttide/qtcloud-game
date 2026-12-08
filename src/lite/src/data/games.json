@@ -18,9 +18,9 @@
     },
     {
       "name": "量潮 2048",
-      "repo": "qtgame-merge",
+      "repo": "qtgame-2048",
       "channel": "自有官网",
-      "ids": "merge.game.quanttide.com",
+      "ids": "2048.game.quanttide.com",
       "version": "—",
       "state": "已上线",
       "checklist": null,
