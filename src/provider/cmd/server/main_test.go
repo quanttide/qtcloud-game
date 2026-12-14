@@ -11,7 +11,7 @@ func TestBuildRouter_Health(t *testing.T) {
 	mux := buildRouter(config.Load())
 
 	w := httptest.NewRecorder()
-	r := httptest.NewRequest("GET", "/health", nil)
+	r := httptest.NewRequest("GET", "/healthz", nil)
 	mux.ServeHTTP(w, r)
 
 	if w.Code != 200 {

@@ -23,7 +23,7 @@ qtcloud-game --server http://localhost:8080 health
 
 | 命令 | 说明 |
 |------|------|
-| `health` | 探活（`GET /health`），`--json` 时透传服务端响应 |
+| `health` | 探活（`GET /healthz`），`--json` 时透传服务端响应 |
 
 ## 构建
 

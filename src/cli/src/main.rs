@@ -25,7 +25,7 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Command {
-    /// 探活（GET /health）
+    /// 探活（GET /healthz）
     Health,
 }
 
@@ -50,9 +50,9 @@ fn exit_err(e: &str) -> ! {
     std::process::exit(1);
 }
 
-/// health：GET /health，直接透传服务端响应
+/// health：GET /healthz，直接透传服务端响应
 fn health(base: &str, json: bool) {
-    let url = format!("{base}/health");
+    let url = format!("{base}/healthz");
     let resp = ureq::get(&url).call().map_err(|e| match e {
         ureq::Error::Status(code, r) => {
             format!("HTTP {code}: {}", r.into_string().unwrap_or_default())

@@ -12,7 +12,7 @@ LISTEN_ADDR=:8080 go run ./cmd/server
 
 | 方法 | 路径 | 说明 |
 |:-----|:-----|:-----|
-| GET | `/health` | 健康检查，响应 `{"status":"ok"}` |
+| GET | `/healthz` | 健康检查，响应 `{"status":"ok"}` |
 
 技术栈：Go 标准库 + `net/http`，无第三方依赖；配置经环境变量注入（`LISTEN_ADDR`，默认 `:8080`）。
 
